@@ -1,20 +1,21 @@
 class MealProgram {
+  // food properties
   final int programId;
   final int foodId;
   final String foodName;
-
+  // self properties
   final int selfId;
   final String selfName;
-
+  // meal properties
   final int mealTypeId;
   final String mealTypeName;
-
+  // details
   final String programDate;
   final int price;
-
+  // status
   final bool reserved;
   final bool consumed;
-
+  // reserve details
   final int? reserveId;
   final int? reserveCount;
   final int? remainCount;
@@ -108,5 +109,4 @@ class MealProgram {
       remainCount: remainCount ?? this.remainCount,
     );
   }
-
 }
