@@ -1,4 +1,4 @@
-// SelfPriority class represents the priority of a self activity in the meal program. It contains information about the self-care activity's ID, name, rank, and whether it is enabled or not.
+/// Represents the user's priority ranking for a dining hall (self).
 class SelfPriority {
   final int selfId;
   final String selfName;
@@ -9,22 +9,22 @@ class SelfPriority {
     required this.selfId,
     required this.selfName,
     required this.rank,
-    required this.enabled,
+    this.enabled = true,
   });
 
   factory SelfPriority.fromJson(Map<String, dynamic> json) {
     return SelfPriority(
-      selfId: (json['self_id'] as num?)?.toInt() ?? -1,
-      selfName: json['self_name']?.toString() ?? '',
+      selfId: (json['selfId'] as num?)?.toInt() ?? -1,
+      selfName: json['selfName']?.toString() ?? '',
       rank: (json['rank'] as num?)?.toInt() ?? -1,
-      enabled: json['enabled'] == 1 || json['enabled'] == true,
+      enabled: json['enabled'] == true || json['enabled'] == 1,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'self_id': selfId,
-      'self_name': selfName,
+      'selfId': selfId,
+      'selfName': selfName,
       'rank': rank,
       'enabled': enabled,
     };
@@ -45,7 +45,7 @@ class SelfPriority {
   }
 }
 
-// FoodPriority class represents the priority of a food item in the meal program. It contains information about the food name, its star rating, rank, and whether it is enabled or not.
+/// Represents the user's star rating and order inside that tier for a food item.
 class FoodPriority {
   final String foodName;
   final int stars;
@@ -54,23 +54,23 @@ class FoodPriority {
 
   const FoodPriority({
     required this.foodName,
-    required this.stars,
+    this.stars = 2,
     required this.rank,
-    required this.enabled,
+    this.enabled = true,
   });
 
   factory FoodPriority.fromJson(Map<String, dynamic> json) {
     return FoodPriority(
-      foodName: json['food_name']?.toString() ?? '',
+      foodName: json['foodName']?.toString() ?? '',
       stars: (json['stars'] as num?)?.toInt() ?? 2,
       rank: (json['rank'] as num?)?.toInt() ?? -1,
-      enabled: json['enabled'] == 1 || json['enabled'] == true,
+      enabled: json['enabled'] == true || json['enabled'] == 1,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'food_name': foodName,
+      'foodName': foodName,
       'stars': stars,
       'rank': rank,
       'enabled': enabled,
