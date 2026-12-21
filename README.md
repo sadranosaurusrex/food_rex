@@ -1,17 +1,92 @@
 # food_rex
 
-A dining app.
+**Early-stage Flutter dining app scaffold defining Samad meal-program models, repository contracts, and fake data sources.**
 
-## Getting Started
+![Flutter](https://img.shields.io/badge/Flutter-WIP%20Scaffold-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-%5E3.13.5-0175C2?logo=dart&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Linux-455A64)
+![Status](https://img.shields.io/badge/Status-Phase%201%20Data%20Layer-F9A825)
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Overview
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+**food_rex** is an early-stage Flutter dining project (Phase 1, Step 1) focused on laying out the core data layer for university dining / **Samad** meal-program management. It defines domain models, abstract repository interfaces, and in-memory fake repositories to support future feature development and testing.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+> **Current status:** `lib/main.dart` is still the default Flutter counter template (`MyHomePage`). Custom UI screens, state management, and real network/API integrations have not been implemented yet.
+
+## What's Implemented So Far
+
+- **Domain Models** (`lib/core/models/`):
+  - `meal_program.dart` — meal program data model.
+  - `priority_rule.dart` — meal/reservation priority rule model.
+- **Repository Contracts** (`lib/core/repositories/`):
+  - `repository.dart` — base repository abstraction.
+  - `dining_repository.dart` — abstract dining repository interface.
+  - `priority_repository.dart` — abstract priority rules repository interface.
+- **Fake Data Sources** (`lib/features/dining/data/`):
+  - `fake_dining_repository.dart` — fake dining repository implementation for tests and early development.
+  - `fake_priority_repository.dart` — fake priority repository implementation.
+- **Build Setup**:
+  - Multi-platform Flutter scaffold (`android/`, `ios/`, `linux/`) with Aliyun Maven mirrors configured in `android/build.gradle.kts`.
+
+## Tech Stack & Dependencies
+
+Exact packages from `pubspec.yaml` (Dart SDK `^3.13.5`):
+
+| Package | Version | Purpose |
+| :--- | :---: | :--- |
+| `flutter` | `SDK` | Flutter framework |
+| `cupertino_icons` | `^1.0.8` | Default Cupertino icon set |
+
+**Dev dependencies:** `flutter_test` (SDK), `flutter_lints` (`^6.0.0`).
+
+## Project Structure
+
+```text
+food_rex/
+├── lib/
+│   ├── core/
+│   │   ├── models/
+│   │   │   ├── meal_program.dart
+│   │   │   └── priority_rule.dart
+│   │   └── repositories/
+│   │       ├── dining_repository.dart
+│   │       ├── priority_repository.dart
+│   │       └── repository.dart
+│   ├── features/
+│   │   └── dining/
+│   │       └── data/
+│   │           ├── fake_dining_repository.dart
+│   │           └── fake_priority_repository.dart
+│   └── main.dart                # Still default Flutter counter template
+├── test/
+│   └── widget_test.dart
+├── android/                     # Application ID: com.sadranosaurusrex.foodrex.food_rex
+├── ios/
+├── linux/
+└── pubspec.yaml
+```
+
+## Prerequisites & Getting Started
+
+- **Flutter SDK** compatible with Dart `^3.13.5`
+- **JDK 17** for Android builds
+
+```bash
+git clone https://github.com/sadranosaurusrex/food_rex.git
+cd food_rex
+flutter pub get
+flutter run
+```
+
+> Running `flutter run` currently launches the default Flutter counter starter page because the dining UI is not yet wired to `lib/main.dart`.
+
+## Notes
+
+- **Android mirror repositories**: `android/build.gradle.kts` points Gradle repositories to `maven.aliyun.com` mirrors (`google`, `central`, `public`).
+- **Release signing**: The Android release build currently uses the default debug signing config.
+
+---
+
+<p align="center">Built by <a href="https://github.com/sadranosaurusrex">@sadranosaurusrex</a></p>
