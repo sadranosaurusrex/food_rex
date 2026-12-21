@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'core/models/meal_program.dart';
+import 'features/dining/presentation/widgets/meal_card.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -30,7 +33,25 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('FoodREX')),
+        body: MealCard(
+          meal: const MealProgram(
+            programId: 101,
+            foodId: 10,
+            foodNames: 'چلوکباب کوبیده',
+            selfId: 8,
+            selfName: 'رستوران آزاد (سالن لاله)',
+            mealTypeId: 2,
+            mealTypeName: 'ناهار',
+            programDate: '2026-12-14',
+            price: 950000,
+          ),
+          onToggleReserve: () {
+            debugPrint('Clicked: ${'چلوکباب کوبیده'}');
+          },
+        ),
+      ),
     );
   }
 }
