@@ -19,7 +19,7 @@ class DiningController extends ChangeNotifier {
     return _isLoading;
   }
 
-  String? get errorMassage {
+  String? get errorMessage {
     return _errorMessage;
   }
 
@@ -32,7 +32,7 @@ class DiningController extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
     try {
-      _meals = await _repository.getAll();
+      _meals = List.of(await _repository.getAll());
     } catch (e) {
       _errorMessage = e.toString();
     } finally {
